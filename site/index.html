@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garimpando Preço — Achadinhos e Ofertas</title>
+<meta name="description" content="Achadinhos e ofertas da Shopee, do Mercado Livre e da Amazon todos os dias. Só preço bom de verdade.">
+<style>
+:root{--laranja:#ff7a00;--laranja2:#ffb347;--azul:#14306e;--azul2:#1b4fb8;--fundo:#fff7ef;--card:#fff;--texto:#1c2430;--muted:#6b7280}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--texto);
+ background:
+  radial-gradient(circle at 15% 0%,rgba(255,179,71,.25),transparent 420px),
+  radial-gradient(circle at 90% 12%,rgba(27,79,184,.10),transparent 380px),
+  radial-gradient(rgba(255,122,0,.07) 1.1px,transparent 1.2px),
+  linear-gradient(180deg,#fff9f2,#fff1e2 55%,#ffe9d6);
+ background-size:auto,auto,26px 26px,auto}
+header{position:relative;overflow:hidden;color:#fff;padding:26px 16px 42px;text-align:center;
+ background:
+  radial-gradient(circle at 18% 10%,rgba(255,150,50,.45),transparent 220px),
+  radial-gradient(circle at 88% 95%,rgba(27,79,184,.55),transparent 280px),
+  repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 14px,transparent 14px 28px),
+  linear-gradient(140deg,#0d2450,var(--azul) 55%,#1d4390)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:22px;
+ background:radial-gradient(circle at 12px -6px,transparent 14px,#fff9f2 15px);
+ background-size:28px 22px;background-repeat:repeat-x}
+.marca{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;text-align:left;width:fit-content;max-width:100%;margin:0 auto}
+.marca .textos{min-width:220px}
+header img{width:104px;height:104px;flex:0 0 auto;border-radius:50%;background:#fff;object-fit:contain;
+ border:4px solid rgba(255,255,255,.85);box-shadow:0 14px 30px rgba(120,45,0,.35),inset 0 0 0 2px rgba(255,122,0,.25)}
+h1{margin:0 0 4px;font-size:2rem;letter-spacing:.5px;letter-spacing:1.5px;text-shadow:0 6px 20px rgba(0,0,0,.35)}
+.sub{margin:0;opacity:.97;text-shadow:0 1px 6px rgba(120,45,0,.35)}
+.grupo{display:block;width:fit-content;margin:20px auto 0;color:#fff;font-weight:800;text-decoration:none;padding:13px 24px;border-radius:999px;
+ background:linear-gradient(180deg,#35e07a,#18b957);box-shadow:0 10px 22px rgba(10,120,55,.35),inset 0 1px 0 rgba(255,255,255,.55)}
+.barra{position:sticky;top:0;z-index:10;padding:12px 10px 10px;
+ background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,248,240,.94));
+ backdrop-filter:blur(8px);box-shadow:0 10px 24px rgba(120,60,0,.12);border-bottom:1px solid rgba(255,170,90,.35)}
+.barra .linha{max-width:1200px;margin:auto;display:flex;gap:8px;flex-wrap:wrap}
+input,select{padding:12px 13px;border:1px solid #f0d3b5;border-radius:14px;font-size:1rem;background:linear-gradient(180deg,#fff,#fffaf4);
+ box-shadow:inset 0 2px 6px rgba(120,60,0,.07)}
+input{flex:2;min-width:180px}select{flex:1;min-width:140px}
+.cats{max-width:1200px;margin:10px auto 0;display:flex;gap:7px;overflow-x:auto;padding:2px 2px 6px}
+.chip{white-space:nowrap;border:1px solid #f2c79d;background:linear-gradient(180deg,#fff8ef,#ffe8d2);color:var(--azul);
+ border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:700;box-shadow:0 3px 8px rgba(160,80,0,.12)}
+.chip.on{background:linear-gradient(180deg,var(--azul2),var(--azul));color:#fff;border-color:var(--azul);
+ box-shadow:0 8px 16px rgba(20,48,110,.30)}
+main{max-width:1200px;margin:auto;padding:18px 16px}
+#contagem{color:var(--muted);margin:4px 0 14px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.card{position:relative;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;
+ background:linear-gradient(180deg,#fff,#fffaf5);
+ border:1px solid rgba(226,232,240,.9);
+ box-shadow:0 10px 26px rgba(20,48,110,.10),0 2px 6px rgba(20,48,110,.06)}
+.card .foto{position:relative;aspect-ratio:1;overflow:hidden;background:#f3ede6}
+.card .foto::before{content:"";position:absolute;inset:-18px;background-image:var(--foto);background-size:cover;background-position:center;filter:blur(22px) saturate(1.15);opacity:.85}
+.card .foto img{position:relative;z-index:1}
+.card img{width:100%;height:100%;aspect-ratio:1;object-fit:contain;display:block}
+.selo{z-index:2;position:absolute;top:10px;right:10px;background:linear-gradient(180deg,#ff8a1e,#f06400);color:#fff;font-weight:900;
+ font-size:.82rem;padding:6px 10px;border-radius:999px;box-shadow:0 8px 16px rgba(200,80,0,.35);transform:rotate(3deg)}
+.destaque{z-index:2;position:absolute;top:10px;left:10px;background:linear-gradient(180deg,#1b4fb8,#14306e);color:#fff;font-weight:800;
+ font-size:.74rem;padding:5px 9px;border-radius:999px;box-shadow:0 8px 16px rgba(20,48,110,.35)}
+.pede{max-width:720px;margin:34px auto 8px;text-align:center;background:linear-gradient(180deg,#fff,#fff6ec);
+ border:1px solid #f2c79d;border-radius:22px;padding:24px 20px;box-shadow:0 12px 28px rgba(20,48,110,.10)}
+.pede h2{margin:0 0 6px;color:var(--azul);font-size:1.35rem}
+.pede p{margin:0 0 16px;color:var(--muted)}
+.pede .linha{display:flex;gap:8px;flex-wrap:wrap}
+.pede input{flex:2;min-width:200px}
+.pede button{flex:1;min-width:150px;border:0;cursor:pointer;color:#fff;font-weight:900;font-size:1rem;padding:13px 20px;border-radius:14px;
+ background:linear-gradient(180deg,#35e07a,#18b957);box-shadow:0 10px 22px rgba(10,120,55,.30)}
+.corpo{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.nome{font-size:.94rem;font-weight:650;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
+.loja{align-self:flex-start;font-size:.72rem;font-weight:900;letter-spacing:.2px;padding:4px 9px;border-radius:999px;
+ background:linear-gradient(180deg,#ffe9d4,#ffd7ae);color:#a84300;box-shadow:inset 0 1px 0 #fff}
+.loja.shopee{display:inline-flex;align-items:center;background:#ee4d2d;border:none;border-radius:8px;padding:4px 10px}
+.loja.shopee img{height:30px;width:auto;display:block}
+.loja.ml{background:linear-gradient(180deg,#fff6bf,#ffe97a);color:#7a5b00}
+.loja.ali{background:linear-gradient(180deg,#ffe0e0,#ffc4c4);color:#9b1c1c}
+.preco-de{color:var(--muted);text-decoration:line-through;font-size:.85rem}
+.vendidos{font-size:.82rem;font-weight:700;color:#c2410c;margin-top:2px}
+.preco{font-size:1.32rem;font-weight:900;color:var(--azul)}
+.off{color:#0a7d33;font-weight:900;font-size:.85rem}
+.comprar{margin-top:auto;text-align:center;color:#fff;font-weight:900;text-decoration:none;padding:12px;border-radius:13px;
+ background:linear-gradient(180deg,var(--azul2),var(--azul));box-shadow:0 10px 18px rgba(20,48,110,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+.compartilhar{margin-top:8px;background:#fff;border:1.5px solid #f2c79d;color:var(--azul);font-weight:800;padding:9px;border-radius:13px;cursor:pointer;font-size:.92rem}
+.compartilhar:active{background:#fff3e2}
+.comprar.breve{background:linear-gradient(180deg,#eef0f3,#dde2e8);color:#6b7280;pointer-events:none;box-shadow:none}
+#mais{display:block;margin:24px auto;color:#fff;border:0;font-weight:900;font-size:1rem;padding:14px 32px;border-radius:999px;cursor:pointer;
+ background:linear-gradient(180deg,#ff8a1e,#f06400);box-shadow:0 12px 24px rgba(200,80,0,.32)}
+footer{text-align:center;color:var(--muted);padding:28px 16px 44px;font-size:.9rem;
+ background:repeating-linear-gradient(45deg,rgba(255,122,0,.05) 0 12px,transparent 12px 24px)}
+@media(max-width:520px){.grid{grid-template-columns:repeat(2,1fr);gap:11px}h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">
+    <img src="assets/logo.png" alt="Garimpando Preço">
+    <div class="textos">
+      <h1>GARIMPANDO PREÇO</h1>
+      <p class="sub">🔎 Achadinhos e ofertas todos os dias — só preço bom de verdade</p>
+    </div>
+  </div>
+  <!-- PLACEHOLDER: trocar # pelo link do canal/grupo do WhatsApp -->
+  <a class="grupo" href="https://whatsapp.com/channel/0029VbEw5H1AO7RAX34rHe0Y" target="_blank" rel="noopener" id="btn-grupo">💬 Entrar no canal de ofertas</a>
+</header>
+<div class="barra">
+  <div class="linha">
+    <input id="busca" type="search" placeholder="Buscar... (ex: tênis, moletom, fone)">
+    <select id="loja"><option value="">Todas as lojas</option><option>Shopee</option><option>Mercado Livre</option><option>AliExpress</option></select>
+    <select id="ordem">
+      <option value="novidades">Novidades</option>
+      <option value="menor">Menor preço</option>
+      <option value="maior">Maior preço</option>
+      <option value="desconto">Maior desconto</option>
+    </select>
+  </div>
+  <div class="cats" id="marcas"></div>
+  <div class="cats" id="cats"></div>
+</div>
+<main>
+  <p id="contagem">Carregando achados...</p>
+  <div class="grid" id="grid"></div>
+  <button id="mais">Ver mais achados</button>
+  <section class="pede">
+    <h2>🔎 Não achou o que procura?</h2>
+    <p>Escreve aqui o que você quer que a gente garimpa e coloca na vitrine.</p>
+    <div class="linha">
+      <input id="pedido" type="text" placeholder="Ex.: tênis de corrida até R$ 250">
+      <button id="enviar-pedido">Pedir no WhatsApp</button>
+    </div>
+  </section>
+</main>
+<footer>
+  <p><strong>GARIMPANDO PREÇO</strong> · @garimpando.preco</p>
+  <p>Somos uma página de divulgação de ofertas. Não somos vendedores e não temos estoque: todas as compras são feitas diretamente entre você e a plataforma/loja fornecedora (Shopee, Mercado Livre etc.), que é a responsável pela venda, pagamento, entrega e pós-venda.</p>
+  <p>Os preços, cupons, fretes e a disponibilidade exibidos aqui são conferidos no momento da publicação e podem sofrer alteração a qualquer momento, sem aviso. Confira sempre o valor final, o tamanho, a cor e as condições no anúncio antes de finalizar a compra.</p>
+  <p>Não nos responsabilizamos pela qualidade dos produtos, por erros de tamanho ou cor, atrasos ou qualquer problema com o pedido — nesses casos, fale diretamente com a loja/plataforma onde a compra foi feita.</p>
+  <p>Os links desta página são de afiliado: você não paga nada a mais por isso e ajuda o canal a continuar garimpando.</p>
+</footer>
+<script>
+const PAGE=60;let produtos=[],filtrados=[],mostrados=0,catAtual='',marcaAtual='';
+const MARCAS=['Adidas','Nike','Asics','New Balance','On','Qiaodan','Puma','Mizuno','Fila','Olympikus','Vans','Converse','Hoka','Brooks'];
+const catsDe=p=>(p.categorias&&p.categorias.length)?p.categorias:(p.categoria?[p.categoria]:[]);
+const marcaDe=p=>MARCAS.find(m=>(p.nome||'').toLowerCase().startsWith(m.toLowerCase()+' '))||'';
+const grid=document.getElementById('grid'),cont=document.getElementById('contagem');
+const fmt=v=>v==null?'':'R$ '+Number(v).toFixed(2).replace('.',',');
+const esc=s=>(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function desconto(p){if(p.desconto)return p.desconto;if(p.preco_de&&p.preco&&p.preco_de>p.preco)return Math.round((1-p.preco/p.preco_de)*100);return null}
+function card(p){
+  const d=desconto(p),cls=p.loja==='Mercado Livre'?'ml':(p.loja==='AliExpress'?'ali':'');
+  const btn=p.link_afiliado
+    ?`<a class="comprar" href="${esc(p.link_afiliado)}" target="_blank" rel="noopener sponsored">Comprar</a><button class="compartilhar" data-nome="${esc(p.nome)}" data-preco="${fmt(p.preco)}" data-link="${esc(p.link_afiliado)}" data-foto="${esc(p.foto_url)}">↗ Compartilhar</button>`
+    :`<span class="comprar breve" title="Link de afiliado em breve">Link em breve</span>`;
+  return `<article class="card">
+    <div class="foto" style="--foto:url('${esc(p.foto_url)}')"><img loading="lazy" src="${esc(p.foto_url)}" alt="${esc(p.nome)}">${p.selo?`<span class="destaque">${esc(p.selo)}</span>`:''}${d?`<span class="selo">-${d}%</span>`:''}</div>
+    <div class="corpo">
+      ${p.loja==='Shopee'
+        ?`<span class="loja shopee" title="Shopee"><img src="assets/shopee.png" alt="Shopee"></span>`
+        :`<span class="loja ${cls}">${esc(p.loja||'')}</span>`}
+      <div class="nome">${esc(p.nome)}</div>
+      ${p.preco_de&&p.preco_de>p.preco?`<div class="preco-de">${fmt(p.preco_de)}</div>`:''}
+      <div><span class="preco">${fmt(p.preco)}</span> ${d?`<span class="off">-${d}%</span>`:''}</div>
+      ${p.vendidos>10?`<div class="vendidos">🔥 ${p.vendidos} vendidos</div>`:''}
+      ${btn}
+    </div></article>`;
+}
+function render(){
+  const fatia=filtrados.slice(mostrados,mostrados+PAGE);
+  grid.insertAdjacentHTML('beforeend',fatia.map(card).join(''));
+  mostrados+=fatia.length;
+  cont.textContent=filtrados.length.toLocaleString('pt-BR')+' achados'+(catAtual?' em '+catAtual:'');
+  document.getElementById('mais').style.display=mostrados<filtrados.length?'block':'none';
+}
+function aplicar(){
+  const q=document.getElementById('busca').value.trim().toLowerCase();
+  const loja=document.getElementById('loja').value,ordem=document.getElementById('ordem').value;
+  filtrados=produtos.filter(p=>p.ativo!==false
+    &&(!loja||p.loja===loja)
+    &&(!catAtual||catsDe(p).includes(catAtual))
+    &&(!marcaAtual||marcaDe(p)===marcaAtual)
+    &&(!q||(p.nome||'').toLowerCase().includes(q)));
+  if(ordem==='menor')filtrados.sort((a,b)=>(a.preco??1e9)-(b.preco??1e9));
+  else if(ordem==='maior')filtrados.sort((a,b)=>(b.preco??0)-(a.preco??0));
+  else if(ordem==='desconto')filtrados.sort((a,b)=>(desconto(b)||0)-(desconto(a)||0));
+  else filtrados.sort((a,b)=>(b.destaque-a.destaque)||((b.criado_em||'')>(a.criado_em||'')?1:-1));
+  grid.innerHTML='';mostrados=0;render();
+}
+fetch('produtos.json').then(r=>r.json()).then(data=>{
+  produtos=data;
+  const contagem={};
+  data.forEach(p=>catsDe(p).forEach(c=>contagem[c]=(contagem[c]||0)+1));
+  const cats=Object.entries(contagem).sort((a,b)=>b[1]-a[1]).slice(0,24).map(e=>e[0]);
+  const box=document.getElementById('cats');
+  box.innerHTML=['',...cats].map(c=>`<button class="chip${c===''?' on':''}" data-cat="${esc(c)}">${c||'Todos'}</button>`).join('');
+  box.addEventListener('click',e=>{
+    const b=e.target.closest('.chip');if(!b)return;
+    box.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    catAtual=b.dataset.cat;aplicar();
+  });
+  const contM={};
+  data.forEach(p=>{const m=marcaDe(p);if(m)contM[m]=(contM[m]||0)+1});
+  const marcas=Object.entries(contM).sort((a,b)=>b[1]-a[1]).map(e=>e[0]);
+  const boxM=document.getElementById('marcas');
+  boxM.innerHTML=['',...marcas].map(m=>`<button class="chip${m===''?' on':''}" data-marca="${esc(m)}">${m||'Todas as marcas'}</button>`).join('');
+  boxM.addEventListener('click',e=>{
+    const b=e.target.closest('.chip');if(!b)return;
+    boxM.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    marcaAtual=b.dataset.marca;aplicar();
+  });
+  aplicar();
+}).catch(()=>cont.textContent='Não foi possível carregar os achados agora.');
+['busca','loja','ordem'].forEach(id=>document.getElementById(id).addEventListener('input',aplicar));
+document.getElementById('mais').addEventListener('click',render);
+document.getElementById('enviar-pedido').addEventListener('click',()=>{
+  const q=document.getElementById('pedido').value.trim();
+  const msg='Olá! Procuro na vitrine do Garimpando Preço: '+(q||'(escreva aqui o produto)');
+  window.open('https://wa.me/5547988884734?text='+encodeURIComponent(msg),'_blank','noopener');
+});
+grid.addEventListener('click',async e=>{
+  const b=e.target.closest('.compartilhar');if(!b)return;
+  const texto='🔎 '+b.dataset.nome+' por '+b.dataset.preco+' no Garimpando Preço:\n'+b.dataset.link.replace('https://','');
+  if(navigator.share){
+    let dados={title:'Garimpando Preço',text:texto};
+    try{
+      const r=await fetch(b.dataset.foto);let blob=await r.blob();
+      try{
+        const bmp=await createImageBitmap(blob);
+        const cv=document.createElement('canvas');cv.width=bmp.width;cv.height=bmp.height;
+        const cx=cv.getContext('2d');cx.drawImage(bmp,0,0);
+        const d=cx.getImageData(0,0,cv.width,cv.height).data;
+        let top=0,bot=cv.height-1;
+        const linhaBranca=y=>{for(let x=0;x<cv.width;x+=4){const i=(y*cv.width+x)*4;if(d[i]<242||d[i+1]<242||d[i+2]<242)return false}return true};
+        while(top<bot&&linhaBranca(top))top++;
+        while(bot>top&&linhaBranca(bot))bot--;
+        if(bot>top+10&&(top>4||bot<cv.height-5)){
+          const cv2=document.createElement('canvas');cv2.width=cv.width;cv2.height=bot-top+1;
+          cv2.getContext('2d').drawImage(cv,0,top,cv.width,bot-top+1,0,0,cv.width,bot-top+1);
+          blob=await new Promise(res=>cv2.toBlob(res,'image/jpeg',0.92));
+        }
+      }catch(_){}
+      const arq=new File([blob],'produto.jpg',{type:'image/jpeg'});
+      if(navigator.canShare&&navigator.canShare({files:[arq]}))dados={title:'Garimpando Preço',text:texto,files:[arq]};
+    }catch(_){}
+    try{await navigator.share(dados)}catch(_){}
+  }
+  else{try{await navigator.clipboard.writeText(texto);b.textContent='✓ Link copiado!';setTimeout(()=>b.textContent='↗ Compartilhar',2000)}catch(_){}}
+});
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cbaaeea076b545469008f9632a30af98"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
