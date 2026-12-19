@@ -15,7 +15,7 @@ body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;col
   radial-gradient(rgba(255,122,0,.07) 1.1px,transparent 1.2px),
   linear-gradient(180deg,#fff9f2,#fff1e2 55%,#ffe9d6);
  background-size:auto,auto,26px 26px,auto}
-header{position:relative;overflow:hidden;color:#fff;padding:26px 16px 42px;text-align:center;
+header{position:relative;overflow:hidden;color:#fff;padding:14px 16px 30px;text-align:center;
  background:
   radial-gradient(circle at 18% 10%,rgba(255,150,50,.45),transparent 220px),
   radial-gradient(circle at 88% 95%,rgba(27,79,184,.55),transparent 280px),
@@ -24,13 +24,21 @@ header{position:relative;overflow:hidden;color:#fff;padding:26px 16px 42px;text-
 header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:22px;
  background:radial-gradient(circle at 12px -6px,transparent 14px,#fff9f2 15px);
  background-size:28px 22px;background-repeat:repeat-x}
-.marca{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;text-align:left;width:fit-content;max-width:100%;margin:0 auto}
-.marca .textos{min-width:220px}
-header img{width:104px;height:104px;flex:0 0 auto;border-radius:50%;background:#fff;object-fit:contain;
+.marca{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:nowrap;text-align:left;width:fit-content;max-width:100%;margin:0 auto}
+.marca .textos{min-width:0}
+header img{width:56px;height:56px;flex:0 0 auto;border-radius:50%;background:#fff;object-fit:contain;
  border:4px solid rgba(255,255,255,.85);box-shadow:0 14px 30px rgba(120,45,0,.35),inset 0 0 0 2px rgba(255,122,0,.25)}
-h1{margin:0 0 4px;font-size:2rem;letter-spacing:.5px;letter-spacing:1.5px;text-shadow:0 6px 20px rgba(0,0,0,.35)}
-.sub{margin:0;opacity:.97;text-shadow:0 1px 6px rgba(120,45,0,.35)}
-.grupo{display:block;width:fit-content;margin:20px auto 0;color:#fff;font-weight:800;text-decoration:none;padding:13px 24px;border-radius:999px;
+h1{margin:0 0 2px;font-size:1.3rem;white-space:nowrap;letter-spacing:.5px;letter-spacing:1.5px;text-shadow:0 6px 20px rgba(0,0,0,.35)}
+.sub{margin:0;font-size:.9rem;text-align:center;opacity:.97;text-shadow:0 1px 6px rgba(120,45,0,.35)}
+.sociais{display:flex;gap:10px;justify-content:center;flex-wrap:nowrap;margin:12px auto 0;max-width:640px}
+.social{flex:1;min-width:0;display:flex;align-items:center;gap:9px;text-align:left;color:#fff;text-decoration:none;
+ padding:9px 12px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);
+ box-shadow:0 10px 22px rgba(0,0,0,.25);backdrop-filter:blur(4px)}
+.social .icone{font-size:1.35rem;line-height:1}
+.social b{display:block;font-size:.92rem;white-space:nowrap}
+.social span{display:block;font-size:.76rem;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.social .seguir{margin-left:auto;font-weight:900;background:#fff;color:var(--azul);padding:5px 10px;border-radius:999px;font-size:.78rem}
+.grupo{display:block;width:fit-content;margin:12px auto 0;color:#fff;font-weight:800;text-decoration:none;padding:10px 20px;border-radius:999px;
  background:linear-gradient(180deg,#35e07a,#18b957);box-shadow:0 10px 22px rgba(10,120,55,.35),inset 0 1px 0 rgba(255,255,255,.55)}
 .barra{position:sticky;top:0;z-index:10;padding:12px 10px 10px;
  background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,248,240,.94));
@@ -57,8 +65,8 @@ main{max-width:1200px;margin:auto;padding:18px 16px}
 .card img{width:100%;height:100%;aspect-ratio:1;object-fit:contain;display:block}
 .selo{z-index:2;position:absolute;top:10px;right:10px;background:linear-gradient(180deg,#ff8a1e,#f06400);color:#fff;font-weight:900;
  font-size:.82rem;padding:6px 10px;border-radius:999px;box-shadow:0 8px 16px rgba(200,80,0,.35);transform:rotate(3deg)}
-.destaque{z-index:2;position:absolute;top:10px;left:10px;background:linear-gradient(180deg,#1b4fb8,#14306e);color:#fff;font-weight:800;
- font-size:.74rem;padding:5px 9px;border-radius:999px;box-shadow:0 8px 16px rgba(20,48,110,.35)}
+.destaque{z-index:2;position:absolute;bottom:0;left:0;right:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(180deg,rgba(27,79,184,.92),rgba(20,48,110,.92));color:#fff;font-weight:800;text-align:center;
+ font-size:.74rem;padding:4px 8px}
 .pede{max-width:720px;margin:34px auto 8px;text-align:center;background:linear-gradient(180deg,#fff,#fff6ec);
  border:1px solid #f2c79d;border-radius:22px;padding:24px 20px;box-shadow:0 12px 28px rgba(20,48,110,.10)}
 .pede h2{margin:0 0 6px;color:var(--azul);font-size:1.35rem}
@@ -97,10 +105,18 @@ footer{text-align:center;color:var(--muted);padding:28px 16px 44px;font-size:.9r
     <img src="assets/logo.png" alt="Garimpando Preço">
     <div class="textos">
       <h1>GARIMPANDO PREÇO</h1>
-      <p class="sub">🔎 Achadinhos e ofertas todos os dias — só preço bom de verdade</p>
+      <p class="sub">🔎 Achadinhos e ofertas todos os dias<br>só preço bom de verdade</p>
     </div>
   </div>
   <!-- PLACEHOLDER: trocar # pelo link do canal/grupo do WhatsApp -->
+  <div class="sociais">
+    <a class="social" href="https://www.instagram.com/garimpando.preco" target="_blank" rel="noopener">
+      <span class="icone">📸</span><span><b>Instagram</b><span>@garimpando.preco</span></span><span class="seguir">Seguir</span>
+    </a>
+    <a class="social" href="https://www.tiktok.com/@garimpando.preco" target="_blank" rel="noopener">
+      <span class="icone">🎵</span><span><b>TikTok</b><span>@garimpando.preco</span></span><span class="seguir">Seguir</span>
+    </a>
+  </div>
   <a class="grupo" href="https://whatsapp.com/channel/0029VbEw5H1AO7RAX34rHe0Y" target="_blank" rel="noopener" id="btn-grupo">💬 Entrar no canal de ofertas</a>
 </header>
 <div class="barra">
@@ -139,7 +155,7 @@ footer{text-align:center;color:var(--muted);padding:28px 16px 44px;font-size:.9r
 </footer>
 <script>
 const PAGE=60;let produtos=[],filtrados=[],mostrados=0,catAtual='',marcaAtual='';
-const MARCAS=['Adidas','Nike','Asics','New Balance','On','Qiaodan','Puma','Mizuno','Fila','Olympikus','Vans','Converse','Hoka','Brooks'];
+const MARCAS=['Adidas','Nike','Asics','New Balance','On','Qiaodan','Puma','Mizuno','Fila','Olympikus','Vans','Converse','Hoka','Brooks','BMVV','Chunta'];
 const catsDe=p=>(p.categorias&&p.categorias.length)?p.categorias:(p.categoria?[p.categoria]:[]);
 const marcaDe=p=>MARCAS.find(m=>(p.nome||'').toLowerCase().startsWith(m.toLowerCase()+' '))||'';
 const grid=document.getElementById('grid'),cont=document.getElementById('contagem');
