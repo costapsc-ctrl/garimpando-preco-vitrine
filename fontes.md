@@ -25,3 +25,10 @@
 - Modelos camuflados A1/A3/A4/A5/A6/A9/A13, j1/j3/j4/j5/j7/j11, JA3, PS3 — preços R$265–292 no Pix, descontos de 45–46%.
 - Plano: garimpar quando a Open API liberar; atenção por ser loja nova/sem avaliações.
 - Links enviados: https://br.shp.ee/VJobRqZc e https://s.shopee.com.br/2gDY29kVvD
+
+## Fonte 6 — magictshirts1 (Shopee), salva em 19/12/2026
+- Loja de roupa streetwear indicada pelo Adriano em 19/12/2026: "Guarde pra gente buscar produtos para a nossa vitrine" / "Quando liberar a API" / "Categoria roupa streetwear".
+- Link enviado (página da loja, não anúncio específico): https://br.shp.ee/tYW2nknQ → https://shopee.com.br/magictshirts1
+- shop_id, nº de produtos, avaliação e vendidos ainda não conferidos (leitura de texto da Shopee bloqueada; conferir no navegador real ou via API).
+- Plano: quando a Open API da Shopee liberar, puxar o catálogo dela e da Boomtrend.br (Fonte 4), filtrar por vendidos e comissão, gerar links do Adriano em lote e montar a seção de roupa streetwear da vitrine. Nunca usar link de outro afiliado.
+- Confirmado por Adriano em 19/12: as duas últimas lojas enviadas (magictshirts1 e Boomtrend.br) são a frente de roupa streetwear.
