@@ -1614,7 +1614,7 @@
    "Nike"
   ],
   "loja": "Shopee",
-  "destaque": true,
+  "destaque": false,
   "nota": 4.9,
   "vendidos": 472,
   "comissao": 0.06,
@@ -1640,7 +1640,7 @@
    "Eletrônicos/Tecnologia"
   ],
   "loja": "Mercado Livre",
-  "destaque": true,
+  "destaque": false,
   "nota": null,
   "vendidos": null,
   "comissao": null,
@@ -1667,7 +1667,7 @@
    "Chuteiras"
   ],
   "loja": "Shopee",
-  "destaque": true,
+  "destaque": false,
   "nota": 5.0,
   "vendidos": 6,
   "comissao": 0.08,
@@ -1695,7 +1695,7 @@
    "Nike"
   ],
   "loja": "Shopee",
-  "destaque": true,
+  "destaque": false,
   "nota": 4.7,
   "vendidos": 3,
   "comissao": 0.08,
@@ -1720,7 +1720,7 @@
    "Achados"
   ],
   "loja": "Shopee",
-  "destaque": true,
+  "destaque": false,
   "nota": null,
   "vendidos": null,
   "comissao": null,
@@ -87632,7 +87632,8 @@
   "link_checado_em": "2026-12-17",
   "ativo": true,
   "vendidos": 3000,
-  "selo": "⭐ 5.0 · 1,2 mil avaliações"
+  "selo": "⭐ 5.0 · 1,2 mil avaliações",
+  "destaque": true
  },
  {
   "nome": "Qiaodan TG 2.0 SE preto/prata — tênis de corrida importado, cor 2",
@@ -87649,7 +87650,8 @@
   "link_checado_em": "2026-12-17",
   "ativo": true,
   "vendidos": 3000,
-  "selo": "⭐ 5.0 · 1,2 mil avaliações"
+  "selo": "⭐ 5.0 · 1,2 mil avaliações",
+  "destaque": true
  },
  {
   "nome": "Qiaodan TG 2.0 branco puro — tênis de corrida importado, cor 3",
@@ -87666,7 +87668,8 @@
   "link_checado_em": "2026-12-17",
   "ativo": true,
   "vendidos": 3000,
-  "selo": "⭐ 5.0 · 1,2 mil avaliações"
+  "selo": "⭐ 5.0 · 1,2 mil avaliações",
+  "destaque": true
  },
  {
   "nome": "Qiaodan TG 2.0 branco/verde — tênis de corrida importado, cor 4",
@@ -87683,7 +87686,8 @@
   "link_checado_em": "2026-12-17",
   "ativo": true,
   "vendidos": 3000,
-  "selo": "⭐ 5.0 · 1,2 mil avaliações"
+  "selo": "⭐ 5.0 · 1,2 mil avaliações",
+  "destaque": true
  },
  {
   "nome": "Qiaodan TG 2.0 preto/cinza — tênis de corrida importado, cor 5",
@@ -87700,7 +87704,8 @@
   "link_checado_em": "2026-12-17",
   "ativo": true,
   "vendidos": 3000,
-  "selo": "⭐ 5.0 · 1,2 mil avaliações"
+  "selo": "⭐ 5.0 · 1,2 mil avaliações",
+  "destaque": true
  },
  {
   "nome": "Qiaodan TG 2.0 branco marfim — tênis de corrida importado, cor 6",
@@ -87717,7 +87722,8 @@
   "link_checado_em": "2026-12-17",
   "ativo": true,
   "vendidos": 3000,
-  "selo": "⭐ 5.0 · 1,2 mil avaliações"
+  "selo": "⭐ 5.0 · 1,2 mil avaliações",
+  "destaque": true
  },
  {
   "nome": "Chunta 6.0 — tênis de corrida importado com placa de carbono, cor 1 laranja/branco",

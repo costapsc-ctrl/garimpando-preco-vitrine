@@ -198,7 +198,7 @@ function aplicar(){
   if(ordem==='menor')filtrados.sort((a,b)=>(a.preco??1e9)-(b.preco??1e9));
   else if(ordem==='maior')filtrados.sort((a,b)=>(b.preco??0)-(a.preco??0));
   else if(ordem==='desconto')filtrados.sort((a,b)=>(desconto(b)||0)-(desconto(a)||0));
-  else filtrados.sort((a,b)=>(b.destaque-a.destaque)||((b.criado_em||'')>(a.criado_em||'')?1:-1));
+  else filtrados.sort((a,b)=>((b.destaque?1:0)-(a.destaque?1:0))||(b.criado_em||'').localeCompare(a.criado_em||''));
   grid.innerHTML='';mostrados=0;render();
 }
 fetch('produtos.json').then(r=>r.json()).then(data=>{
