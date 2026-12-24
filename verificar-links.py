@@ -8,6 +8,9 @@ tempo e repetia a mesma requisição até 10x). O resultado é aplicado
 a todos os cards que compartilham o link:
 - link vivo  -> status_link="ok", ativo=True
 - link morto -> status_link="morto", ativo=False (sai da vitrine, registro fica)
+- card já marcado morto (confirmado no navegador) NUNCA é reativado por
+  HTTP 200: a página-casca responde igual para anúncio removido. Esses
+  cards ficam fora do teste e mantêm status_link="morto", ativo=False.
 - dúvida (timeout, 403 anti-bot, 429) -> status_link="conferir", NÃO desativa
   (evita derrubar produto bom por bloqueio temporário da loja)
 
@@ -100,7 +103,13 @@ def main() -> int:
 
     caminho = Path(args.arquivo)
     produtos = json.loads(caminho.read_text(encoding="utf-8"))
-    com_link = [p for p in produtos if (p.get("link_afiliado") or "").strip()]
+    # Morto confirmado (navegador) não volta por HTTP 200.
+    mortos_ids = {id(p) for p in produtos
+                  if p.get("status_link") == "morto"
+                  and p.get("ativo") is False}
+    com_link = [p for p in produtos
+                if (p.get("link_afiliado") or "").strip()
+                and id(p) not in mortos_ids]
 
     # Agrupa por link: um teste por anúncio, aplicado a todos os cards dele
     por_link: "OrderedDict[str, list]" = OrderedDict()
@@ -111,7 +120,8 @@ def main() -> int:
         links = links[:args.limite]
 
     print(f"{len(produtos)} produtos, {len(com_link)} cards com link, "
-          f"{len(por_link)} links únicos para testar"
+          f"{len(por_link)} links únicos para testar, "
+          f"{len(mortos_ids)} cards mortos confirmados fora do teste"
           f"{' (dry-run)' if args.dry_run else ''}")
     if not links:
         print("Nenhum link_afiliado preenchido ainda — nada a verificar. "
