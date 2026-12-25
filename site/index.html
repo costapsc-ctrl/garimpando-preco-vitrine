@@ -155,7 +155,7 @@ footer{text-align:center;color:var(--muted);padding:28px 16px 44px;font-size:.9r
 </footer>
 <script>
 const PAGE=60;let produtos=[],filtrados=[],mostrados=0,catAtual='',marcaAtual='';
-const MARCAS=['Adidas','Nike','Asics','New Balance','On','Qiaodan','Puma','Mizuno','Fila','Olympikus','Vans','Converse','Hoka','Brooks','BMVV','Chunta'];
+const MARCAS=['Adidas','Nike','Asics','New Balance','On','Qiaodan','Puma','Mizuno','Fila','Olympikus','Vans','Converse','Hoka','Brooks','BMVV','Chunta','DC','Oadsey','Off-White','Tesla'];
 const catsDe=p=>(p.categorias&&p.categorias.length)?p.categorias:(p.categoria?[p.categoria]:[]);
 const marcaDe=p=>MARCAS.find(m=>(p.nome||'').toLowerCase().startsWith(m.toLowerCase()+' '))||'';
 const grid=document.getElementById('grid'),cont=document.getElementById('contagem');
