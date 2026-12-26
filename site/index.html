@@ -67,6 +67,10 @@ main{max-width:1200px;margin:auto;padding:18px 16px}
  font-size:.82rem;padding:6px 10px;border-radius:999px;box-shadow:0 8px 16px rgba(200,80,0,.35);transform:rotate(3deg)}
 .destaque{z-index:2;position:absolute;bottom:0;left:0;right:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(180deg,rgba(27,79,184,.92),rgba(20,48,110,.92));color:#fff;font-weight:800;text-align:center;
  font-size:.74rem;padding:4px 8px}
+.ranking-selo{z-index:3;position:absolute;top:10px;left:10px;background:linear-gradient(180deg,#14306e,#0d2450);color:#fff;font-weight:900;
+ font-size:.72rem;line-height:1;padding:7px 9px;border-radius:999px;border:1px solid rgba(255,179,71,.9);box-shadow:0 8px 16px rgba(20,48,110,.35)}
+.chip.ranking{border-color:#ffb347;background:linear-gradient(180deg,#fff3d6,#ffe1a8)}
+.chip.ranking.on{background:linear-gradient(180deg,#ff8a1e,#f06400);border-color:#f06400;color:#fff}
 .pede{max-width:720px;margin:34px auto 8px;text-align:center;background:linear-gradient(180deg,#fff,#fff6ec);
  border:1px solid #f2c79d;border-radius:22px;padding:24px 20px;box-shadow:0 12px 28px rgba(20,48,110,.10)}
 .pede h2{margin:0 0 6px;color:var(--azul);font-size:1.35rem}
@@ -154,8 +158,12 @@ footer{text-align:center;color:var(--muted);padding:28px 16px 44px;font-size:.9r
   <p>Os links desta página são de afiliado: você não paga nada a mais por isso e ajuda o canal a continuar garimpando.</p>
 </footer>
 <script>
-const PAGE=60;let produtos=[],filtrados=[],mostrados=0,catAtual='',marcaAtual='';
-const MARCAS=['Adidas','Nike','Asics','New Balance','On','Qiaodan','Puma','Mizuno','Fila','Olympikus','Vans','Converse','Hoka','Brooks','BMVV','Chunta','DC','Oadsey','Off-White','Tesla'];
+const PAGE=60;let produtos=[],filtrados=[],mostrados=0,catAtual='Tênis de corrida',marcaAtual='',rankingAtual=false;
+// Embaralhamento ponderado por visita: chave sorteada uma vez por sessão (sessionStorage),
+// peso por vendidos (log) — mais vendidos tendem ao topo, sem regra rígida.
+const sessaoSeed=(()=>{try{let s=sessionStorage.getItem('gp-seed');if(!s){s=String(Math.random());sessionStorage.setItem('gp-seed',s)}return parseFloat(s)}catch(e){return Math.random()}})();
+function chavePonderada(p,i){let h=Math.sin((sessaoSeed*1e6)+(i*127.1))*43758.5453;const r=h-Math.floor(h);const peso=1+Math.log10(1+(p.vendidos||0));return Math.pow(r,1/peso)}
+const MARCAS=['Adidas','Nike','Asics','New Balance','On','Qiaodan','Puma','Mizuno','Fila','Olympikus','Vans','Converse','Hoka','Brooks','BMVV','Chunta','361°','Irunsvan','DC','Oadsey','Off-White','Tesla'];
 const catsDe=p=>(p.categorias&&p.categorias.length)?p.categorias:(p.categoria?[p.categoria]:[]);
 const marcaDe=p=>MARCAS.find(m=>(p.nome||'').toLowerCase().startsWith(m.toLowerCase()+' '))||'';
 const grid=document.getElementById('grid'),cont=document.getElementById('contagem');
@@ -165,10 +173,10 @@ function desconto(p){if(p.desconto)return p.desconto;if(p.preco_de&&p.preco&&p.p
 function card(p){
   const d=desconto(p),cls=p.loja==='Mercado Livre'?'ml':(p.loja==='AliExpress'?'ali':'');
   const btn=p.link_afiliado
-    ?`<a class="comprar" href="${esc(p.link_afiliado)}" target="_blank" rel="noopener sponsored">Comprar</a><button class="compartilhar" data-nome="${esc(p.nome)}" data-preco="${fmt(p.preco)}" data-link="${esc(p.link_afiliado)}" data-foto="${esc(p.foto_url)}">↗ Compartilhar</button>`
+    ?`<a class="comprar" href="${esc(p.link_afiliado)}" target="_blank" rel="noopener sponsored" data-item="${esc(p.item_id||'')}" data-nome="${esc(p.nome)}">Comprar</a><button class="compartilhar" data-nome="${esc(p.nome)}" data-preco="${fmt(p.preco)}" data-link="${esc(p.link_afiliado)}" data-foto="${esc(p.foto_url)}">↗ Compartilhar</button>`
     :`<span class="comprar breve" title="Link de afiliado em breve">Link em breve</span>`;
   return `<article class="card">
-    <div class="foto" style="--foto:url('${esc(p.foto_url)}')"><img loading="lazy" src="${esc(p.foto_url)}" alt="${esc(p.nome)}">${p.selo?`<span class="destaque">${esc(p.selo)}</span>`:''}${d?`<span class="selo">-${d}%</span>`:''}</div>
+    <div class="foto" style="--foto:url('${esc(p.foto_url)}')"><img loading="lazy" src="${esc(p.foto_url)}" alt="${esc(p.nome)}">${p.ranking_posicao?`<span class="ranking-selo">🏆 Nº ${p.ranking_posicao} · Top 10 Shopee</span>`:''}${p.selo?`<span class="destaque">${esc(p.selo)}</span>`:''}${d?`<span class="selo">-${d}%</span>`:''}</div>
     <div class="corpo">
       ${p.loja==='Shopee'
         ?`<span class="loja shopee" title="Shopee"><img src="assets/shopee.png" alt="Shopee"></span>`
@@ -184,21 +192,24 @@ function render(){
   const fatia=filtrados.slice(mostrados,mostrados+PAGE);
   grid.insertAdjacentHTML('beforeend',fatia.map(card).join(''));
   mostrados+=fatia.length;
-  cont.textContent=filtrados.length.toLocaleString('pt-BR')+' achados'+(catAtual?' em '+catAtual:'');
+  cont.textContent=filtrados.length.toLocaleString('pt-BR')+' achados'+(rankingAtual?' no Ranking Top 10 Shopee':(catAtual?' em '+catAtual:''));
   document.getElementById('mais').style.display=mostrados<filtrados.length?'block':'none';
 }
 function aplicar(){
   const q=document.getElementById('busca').value.trim().toLowerCase();
   const loja=document.getElementById('loja').value,ordem=document.getElementById('ordem').value;
   filtrados=produtos.filter(p=>p.ativo!==false
+    &&(!rankingAtual||p.ranking_posicao)
     &&(!loja||p.loja===loja)
     &&(!catAtual||catsDe(p).includes(catAtual))
     &&(!marcaAtual||marcaDe(p)===marcaAtual)
     &&(!q||(p.nome||'').toLowerCase().includes(q)));
-  if(ordem==='menor')filtrados.sort((a,b)=>(a.preco??1e9)-(b.preco??1e9));
+  if(rankingAtual)filtrados.sort((a,b)=>(a.ranking_posicao-b.ranking_posicao)||(a.nome||'').localeCompare(b.nome||''));
+  else if(ordem==='menor')filtrados.sort((a,b)=>(a.preco??1e9)-(b.preco??1e9));
   else if(ordem==='maior')filtrados.sort((a,b)=>(b.preco??0)-(a.preco??0));
   else if(ordem==='desconto')filtrados.sort((a,b)=>(desconto(b)||0)-(desconto(a)||0));
-  else filtrados.sort((a,b)=>((b.destaque?1:0)-(a.destaque?1:0))||(b.criado_em||'').localeCompare(a.criado_em||''));
+  else if(q||marcaAtual||loja)filtrados.sort((a,b)=>((b.destaque?1:0)-(a.destaque?1:0))||((b.vendidos||0)-(a.vendidos||0)));
+  else filtrados=filtrados.map((p,i)=>[chavePonderada(p,produtos.indexOf(p)),p]).sort((a,b)=>((b[1].destaque?1:0)-(a[1].destaque?1:0))||(b[0]-a[0])).map(x=>x[1]);
   grid.innerHTML='';mostrados=0;render();
 }
 fetch('produtos.json').then(r=>r.json()).then(data=>{
@@ -207,11 +218,12 @@ fetch('produtos.json').then(r=>r.json()).then(data=>{
   data.forEach(p=>catsDe(p).forEach(c=>contagem[c]=(contagem[c]||0)+1));
   const cats=Object.entries(contagem).sort((a,b)=>b[1]-a[1]).slice(0,24).map(e=>e[0]);
   const box=document.getElementById('cats');
-  box.innerHTML=['',...cats].map(c=>`<button class="chip${c===''?' on':''}" data-cat="${esc(c)}">${c||'Todos'}</button>`).join('');
+  box.innerHTML='<button class="chip ranking" data-cat="__ranking">🏆 Ranking Top 10</button>'+['',...cats].map(c=>`<button class="chip${c===catAtual?' on':''}" data-cat="${esc(c)}">${c||'Todos'}</button>`).join('');
   box.addEventListener('click',e=>{
     const b=e.target.closest('.chip');if(!b)return;
     box.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-    catAtual=b.dataset.cat;aplicar();
+    rankingAtual=b.dataset.cat==='__ranking';
+    catAtual=rankingAtual?'':b.dataset.cat;aplicar();
   });
   const contM={};
   data.forEach(p=>{const m=marcaDe(p);if(m)contM[m]=(contM[m]||0)+1});
@@ -261,6 +273,14 @@ grid.addEventListener('click',async e=>{
   }
   else{try{await navigator.clipboard.writeText(texto);b.textContent='✓ Link copiado!';setTimeout(()=>b.textContent='↗ Compartilhar',2000)}catch(_){}}
 });
+</script>
+<script>
+// Contador próprio Garimpando (visitas/cliques em tempo real, sem dado pessoal)
+(function(){var U='https://garimpando-stats.costapsc.workers.dev/hit';
+function hit(p){try{var b=JSON.stringify(p);fetch(U,{method:'POST',headers:{'Content-Type':'text/plain'},body:b,keepalive:true}).catch(function(){try{navigator.sendBeacon&&navigator.sendBeacon(U,new Blob([b],{type:'text/plain'}))}catch(e){}})}catch(e){try{navigator.sendBeacon&&navigator.sendBeacon(U,new Blob([JSON.stringify(p)],{type:'text/plain'}))}catch(e2){}}}
+hit({tipo:'visita'});
+document.getElementById('grid').addEventListener('click',function(e){var a=e.target.closest('a.comprar');if(a)hit({tipo:'clique_card',item_id:a.dataset.item||'',nome:a.dataset.nome||''})});
+})();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cbaaeea076b545469008f9632a30af98"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
